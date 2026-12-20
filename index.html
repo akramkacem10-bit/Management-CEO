@@ -1324,7 +1324,7 @@ hdash(){
   <div class="exec-section-title"><span>المؤشرات المالية</span><small>حسب السجلات المتاحة</small></div>
   <div class="exec-revenue panel"><div class="exec-revenue-head"><h3>توزيع الإيرادات</h3><span class="note">مقارنة بين الأنشطة</span></div>
     ${revBars.map(([label,value])=>`<div class="exec-bar-row"><span>${label}</span><div class="exec-track"><i style="width:${Math.max(0,Math.min(100,value/revMax*100))}%"></i></div><b>${fmt(value)}</b></div>`).join('')}
-  </div>`
+  </div>
   <div class="kpis">
     <div class="kpi"><span>نسبة الإشغال</span><strong>${pct(occ/tot)}</strong></div>
     <div class="kpi"><span>إيرادات الإيواء</span><strong>${fmt(roomRev)}</strong></div>
