@@ -1,5 +1,24 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}
+/* Premium responsive brand refinement */
+.brand{position:relative;overflow:hidden;isolation:isolate;min-height:142px;padding:20px 22px;gap:18px}
+.brand::before{content:"";position:absolute;inset:auto -45px -100px auto;width:260px;height:260px;border:1px solid rgba(224,184,98,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(224,184,98,.035),0 0 0 38px rgba(224,184,98,.025);z-index:-1}
+.brand::after{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--gold),var(--copper));z-index:-1}
+.logo{width:82px;height:82px;border-radius:16px;background:#fff;border:2px solid var(--gold);box-shadow:0 6px 22px rgba(0,0,0,.18);padding:5px}
+.logo img{padding:0;object-fit:contain}
+.btxt h1{font-size:clamp(1.55rem,3vw,2.05rem);letter-spacing:.075em}
+.btxt small{font-size:.9rem;line-height:1.7}
+.brand .who{border-inline-start:1px solid rgba(224,184,98,.28);padding-inline-start:16px;min-width:180px}
+.brand .who .btn.alt{border-radius:999px}
+@media(max-width:560px){
+ .brand{min-height:0;padding:14px;gap:12px}
+ .logo{width:62px;height:62px;padding:4px}
+ .btxt h1{font-size:1.25rem;letter-spacing:.025em}
+ .btxt small{font-size:.78rem}
+ .brand .who{border-inline-start:0;padding-inline-start:0;min-width:0}
+}
+
+</style>
 <title>EL AURASSI – Management System</title>
 <meta name="claude:search" content="تطبيق عربي لإدارة فندق بثلاثة أنظمة مترابطة: الحسابات وتسجيل الدخول وحفظ البيانات، الإيواء (Hébergement وCheck-in وCheck-out وHousekeeping وMaintenance وTravaux)، الإطعام (ثمانية منافذ ووصفات)، Commercial (عملاء وقاعات)، La casse، والتموين، ببيانات فندق بالجزائر العاصمة. التموين يشمل: طلبات الأقسام، بطاقات المواد، ملفات الموردين، مقارنة الأسعار مع توصية، طلب الشراء ومصادقة الإدارة العامة، أوامر الشراء، الاستلام ومراقبة الجودة، المخزن المركزي والجرد، الصرف للأقسام وتقارير التكاليف. صلاحيات حسب الدور وبيانات تجريبية.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -161,7 +180,7 @@ tr:hover td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
 
 <div class="wrap" dir="rtl" lang="ar">
   <header class="brand">
-    <div class="logo nologo" id="logo"><img src="logo.png" alt="Logo" onload="this.parentNode.classList.remove('nologo')" onerror="this.parentNode.classList.add('nologo')"><span class="mono">EA</span></div>
+    <div class="logo nologo" id="logo"><img src="https://www.logotypes101.com/logos/976/82E7CDD677660CC88413B14E0DB1FA74/El_Aurassi_Hotel_Algiers.png" alt="شعار فندق الأوراسي" loading="eager" referrerpolicy="no-referrer" onload="this.parentNode.classList.remove('nologo')" onerror="this.parentNode.classList.add('nologo')"><span class="mono">EA</span></div>
     <div class="btxt">
       <div class="eyebrow">Hôtel · Alger</div>
       <h1>EL AURASSI <span>–</span> MANAGEMENT SYSTEM</h1>
