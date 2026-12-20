@@ -18,6 +18,29 @@
  .brand .who{border-inline-start:0;padding-inline-start:0;min-width:0}
 }
 
+
+/* Executive dashboard presentation only — no data or permission logic */
+.exec-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 24px;margin:4px 0 20px;border-radius:16px;color:#f9eedf;background:linear-gradient(118deg,#24150e 0%,#59331f 62%,#80502f 100%);border:1px solid rgba(200,160,74,.55);box-shadow:0 12px 30px rgba(42,25,14,.13);position:relative;overflow:hidden}
+.exec-welcome:after{content:"EA";position:absolute;right:20px;top:-35px;font:700 9rem/1 Georgia,serif;color:rgba(225,190,120,.07);pointer-events:none}
+.exec-welcome>div{position:relative;z-index:1}
+.exec-welcome h2{font-size:1.5rem;color:#fff4e5;margin:5px 0}
+.exec-welcome h2:after{display:none}
+.exec-welcome p{margin:0;color:#e1cbb0;font-size:.9rem}
+.exec-eyebrow{font:600 .68rem/1.5 Arial,sans-serif;letter-spacing:.19em;color:#dfbd76;direction:ltr;display:block}
+.exec-date{padding:10px 14px;border:1px solid rgba(223,189,118,.35);border-radius:10px;background:rgba(255,255,255,.06);display:grid;gap:3px;min-width:160px}
+.exec-date span{font-size:.75rem;color:#dfc9a9}.exec-date strong{color:#fff4e5;font-size:.92rem}
+.exec-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 9px}
+.exec-section-title span{font-weight:700;color:var(--accent);font-family:var(--f-head);font-size:1.02rem}
+.exec-section-title small{font-size:.75rem;color:var(--muted)}
+.exec-revenue{padding:15px 18px}
+.exec-revenue-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.exec-revenue-head h3{color:var(--ink)}
+.exec-bar-row{display:grid;grid-template-columns:95px minmax(50px,1fr) minmax(90px,auto);gap:12px;align-items:center;margin:12px 0;font-size:.85rem}
+.exec-bar-row>b{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.exec-track{height:10px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.exec-track i{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,var(--copper),var(--gold));min-width:0}
+@media(max-width:560px){.exec-welcome{padding:17px;border-radius:13px}.exec-welcome h2{font-size:1.2rem}.exec-date{min-width:0;width:100%}.exec-bar-row{grid-template-columns:65px minmax(35px,1fr) minmax(75px,auto);gap:7px;font-size:.78rem}.exec-revenue{padding:12px}}
+
 </style>
 <title>EL AURASSI – Management System</title>
 <meta name="claude:search" content="تطبيق عربي لإدارة فندق بثلاثة أنظمة مترابطة: الحسابات وتسجيل الدخول وحفظ البيانات، الإيواء (Hébergement وCheck-in وCheck-out وHousekeeping وMaintenance وTravaux)، الإطعام (ثمانية منافذ ووصفات)، Commercial (عملاء وقاعات)، La casse، والتموين، ببيانات فندق بالجزائر العاصمة. التموين يشمل: طلبات الأقسام، بطاقات المواد، ملفات الموردين، مقارنة الأسعار مع توصية، طلب الشراء ومصادقة الإدارة العامة، أوامر الشراء، الاستلام ومراقبة الجودة، المخزن المركزي والجرد، الصرف للأقسام وتقارير التكاليف. صلاحيات حسب الدور وبيانات تجريبية.">
@@ -1290,7 +1313,26 @@ hdash(){
   const low=S.items.filter(x=>usable(x)<x.min).length;
   const run=S.requests.filter(r=>r.status==='مرسل'||r.status==='مجمّع').length+prIn('بانتظار المصادقة').length+prIn('معتمد').length+S.pos.filter(p=>p.status==='مفتوح').length;
   const t=[['hfo','وصول اليوم (Check-in)',arr],['hfo','مغادرة اليوم (Check-out)',dep],['hkeep','غرف Dirty بانتظار التنظيف',cln],['stock','مواد تحت الحد الأدنى',low],['dash','عمليات تموين جارية',run]];
-  return `${counters(S.rooms)}
+  const revMax=Math.max(roomRev,fbRev,evRev,1);
+  const revBars=[['الإيواء',roomRev],['الإطعام',fbRev],['الفعاليات',evRev]];
+  return `<section class="exec-welcome">
+    <div><span class="exec-eyebrow">HÔTEL EL AURASSI · EXECUTIVE OVERVIEW</span><h2>نظرة عامة على أداء الفندق</h2><p>لوحة القيادة المركزية لمتابعة مؤشرات التشغيل والإيرادات والأقسام.</p></div>
+    <div class="exec-date"><span>تاريخ اليوم</span><strong>${new Date().toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'})}</strong></div>
+  </section>
+  <div class="exec-section-title"><span>مؤشرات التشغيل</span><small>بيانات النظام الحالية</small></div>
+  ${counters(S.rooms)}
+  <div class="exec-section-title"><span>المؤشرات المالية</span><small>حسب السجلات المتاحة</small></div>
+  <div class="exec-revenue panel"><div class="exec-revenue-head"><h3>توزيع الإيرادات</h3><span class="note">مقارنة بين الأنشطة</span></div>
+    ${revBars.map(([label,value])=>`<div class="exec-bar-row"><span>${label}</span><div class="exec-track"><i style="width:${Math.max(0,Math.min(100,value/revMax*100))}%"></i></div><b>${fmt(value)}</b></div>`).join('')}
+  </div>`
+  <div class="kpis">
+    <div class="kpi"><span>نسبة الإشغال</span><strong>${pct(occ/tot)}</strong></div>
+    <div class="kpi"><span>إيرادات الإيواء</span><strong>${fmt(roomRev)}</strong></div>
+    <div class="kpi"><span>إيرادات الإطعام</span><strong>${fmt(fbRev)}</strong></div>
+    <div class="kpi"><span>إيرادات الفعاليات (Commercial)</span><strong>${fmt(evRev)}</strong></div>
+    <div class="kpi"><span>تكلفة المواد المصروفة</span><strong>${fmt(used)}</strong></div>
+    <div class="kpi"><span>La casse</span><strong>${fmt(casse)}</strong></div></div>
+  <div class="exec-section-title"><span>المتابعة اليومية</span><small>اختصارات إلى العمليات</small></div>
   <div class="kpis">
     <div class="kpi"><span>نسبة الإشغال</span><strong>${pct(occ/tot)}</strong></div>
     <div class="kpi"><span>إيرادات الإيواء</span><strong>${fmt(roomRev)}</strong></div>
